@@ -183,6 +183,7 @@ await nav('prods'); await click($('[data-gf=short]')); ok($$('#view tbody tr').l
 
 // Indonesian
 await click($('[data-lang=id]')); await nav('dash'); ok(txt().includes('Perlu perhatian') && txt().includes('Order hari ini') && d.documentElement.lang === 'id', 'Bahasa Indonesia');
+ok(![...$('#nav').querySelectorAll('span')].some(s => s.textContent === 'AR') && $('#nav a[href="#ar"] .ls').textContent === 'Piutang', 'phone tab says Piutang'); ok(!/Short stock|Partly delivered/.test(txt()), 'attention labels translated'); await nav('ar'); ok(!/All open/.test(txt()), 'filter translated'); await nav('dash');
 await nav('ar'); ok(/Rp \d{1,3}(\.\d{3})+/.test(txt()) || /Rp \d+,\d jt/.test(txt()), 'ID money format');
 await nav('ord-' + os.id); ok(/Rp \d{1,3}(\.\d{3})+/.test(txt()) && !/Rp \d{1,3}(,\d{3})+/.test(txt()), 'ID rupiah grouping');
 await click($('[data-role=cust]')); ok(txt().includes('Selamat datang kembali'), 'ID customer home');

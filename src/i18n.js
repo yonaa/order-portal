@@ -100,5 +100,5 @@ const ID = {
   'Purchasing': 'Pembelian', 'Operations lead': 'Kepala operasional', 'Main kitchen': 'Dapur utama', 'Banquet kitchen': 'Dapur banquet', 'Entered by sales': 'Diinput oleh sales', 'Invoice issued': 'Invoice terbit', 'Payment received': 'Pembayaran diterima', 'Customer portal': 'Portal pelanggan',
   'COD payment collected': 'Pembayaran COD diterima', 'Transfer proof uploaded': 'Bukti transfer diunggah', 'Payment verified against bank mutation': 'Pembayaran dicocokkan dengan mutasi bank', 'Return approved, credit note issued': 'Retur disetujui, nota kredit terbit',
   'Credit hold: overdue invoice': 'Tertahan kredit: faktur lewat jatuh tempo', 'Credit hold: over credit limit': 'Tertahan kredit: melebihi limit', 'Draft saved': 'Draf disimpan', 'System': 'Sistem',
-  'Dark': 'Gelap', 'Light': 'Terang',
+  'Dark': 'Gelap', 'Light': 'Terang', 'AR': 'Piutang', 'All open': 'Semua terbuka', 'Short stock': 'Stok kurang', 'Partly delivered, not invoiced': 'Terkirim sebagian, belum ditagih',
 };

@@ -563,7 +563,7 @@ const ar = () => {
 /* ---------- shell ---------- */
 const NAV = () => ({ cust: [['home', 'Home', 'Home'], ['shop', 'Catalog', 'Catalog'], ['cart', 'Cart', 'Cart'], ['orders', 'My orders', 'Orders'], ['check', 'Check order', 'Check']], int: [['dash', 'Dashboard', 'Today'], ['new', 'New order', 'New'], ['ords', 'Orders', 'Orders'], ['custs', 'Customers', 'Customers'], ['prods', 'Products', 'Stock'], ['ar', 'Receivables', 'AR']] });
 const ASL = () => [['c1', 'Everyday reorder'], ['c2', 'Near credit limit'], ['c3', 'Overdue invoice'], ['c4', 'Order on the way'], ['c5', 'Key account prices'], ['c6', 'Prepaid, transfer needed']];
-const shell = () => {
+const shell = () => { densSide = S.role; applyDens();
   const r = S.role, cur = route().split('-')[0], c = me();
   const curK = { my: 'orders', inv: r === 'cust' ? 'orders' : 'ar', ord: 'ords', cust: 'custs', prod: 'prods' }[cur] || cur;
   const cn = cart().lines.length, nc = S.orders.filter(o => o.st === 'placed').length;
@@ -575,7 +575,7 @@ const shell = () => {
   <span class="dsk">${roleSg}</span><span class="dsk">${langSg}</span>
   <div class="ddw"><button class="ghost" data-pop="more" aria-label="${t('Settings')}" aria-haspopup="true" aria-expanded="${pop === 'more'}">${I.more}</button>${pop === 'more' ? `<div class="pop" role="menu">
     <div class="mob"><div class="over" style="padding:6px 12px">${t('View')}</div><div style="padding:4px 8px">${roleSg}</div><div class="over" style="padding:6px 12px">${t('Language')}</div><div style="padding:4px 8px">${langSg}</div></div>
-    <div class="over" style="padding:6px 12px">${t('Theme')}</div>${[['', 'System'], ['dark', 'Dark'], ['light', 'Light']].map(([k, l]) => `<button role="menuitemradio" aria-checked="${S.theme === k}" data-theme="${k}">${t(l)}</button>`).join('')}<hr style="border:0;height:1px;background:var(--line2)"><button role="menuitem" id="reset">${t('Reset demo data')}</button></div>` : ''}</div>`;
+    ${densMenu()}<div class="over" style="padding:6px 12px">${t('Theme')}</div>${[['', 'System'], ['dark', 'Dark'], ['light', 'Light']].map(([k, l]) => `<button role="menuitemradio" aria-checked="${S.theme === k}" data-theme="${k}">${t(l)}</button>`).join('')}<hr style="border:0;height:1px;background:var(--line2)"><button role="menuitem" id="reset">${t('Reset demo data')}</button></div>` : ''}</div>`;
 };
 const CUST_K = /^(home|shop|cart|orders|my|check)$/, INT_K = /^(dash|new|ords|ord|custs|cust|prods|prod|ar)$/;
 const route = () => location.hash.slice(1) || (S.role === 'cust' ? 'home' : 'dash');

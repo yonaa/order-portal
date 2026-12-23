@@ -15,7 +15,7 @@ module.exports = (w) => {
 };
 if (require.main === module) {
   const { JSDOM } = require(process.env.JSDOM_PATH || 'jsdom');
-  const html = fs.readFileSync(__dirname + '/index.html', 'utf8');
+  const html = fs.readFileSync(__dirname + '/demo/index.html', 'utf8');
   const d = new JSDOM(html, { runScripts: 'dangerously', url: 'https://x.test/', beforeParse(w) { w.matchMedia = () => ({ matches: false, addEventListener() {} }); w.scrollTo = () => {}; } });
   const ID = d.window.eval('ID'), ks = module.exports(d.window), miss = ks.filter(k => !(k in ID));
   console.log(ks.length, 'keys,', miss.length, 'missing'); if (process.argv[2]) console.log(JSON.stringify(miss));

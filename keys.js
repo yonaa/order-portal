@@ -14,7 +14,7 @@ module.exports = (w) => {
   return [...new Set([...lit, ...data])];
 };
 if (require.main === module) {
-  const { JSDOM } = require('/Users/y444t0f6lp/Claude/Dari Scratchpad/timeblocking-test/node_modules/jsdom');
+  const { JSDOM } = require(process.env.JSDOM_PATH || 'jsdom');
   const html = fs.readFileSync(__dirname + '/index.html', 'utf8');
   const d = new JSDOM(html, { runScripts: 'dangerously', url: 'https://x.test/', beforeParse(w) { w.matchMedia = () => ({ matches: false, addEventListener() {} }); w.scrollTo = () => {}; } });
   const ID = d.window.eval('ID'), ks = module.exports(d.window), miss = ks.filter(k => !(k in ID));

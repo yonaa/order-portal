@@ -1,6 +1,7 @@
 
 /* i18n: English is the key, Indonesian looked up. smoke.js fails if any shown string has no entry. */
 const ID = {
+  'Overdue invoices': 'Faktur lewat jatuh tempo', 'Unpaid invoices': 'Faktur belum dibayar', 'This order': 'Order ini', 'Nothing uses the limit yet.': 'Belum ada yang memakai limit.',
   'today': 'hari ini', 'tomorrow': 'besok', 'yesterday': 'kemarin', 'Proof to verify': 'Bukti perlu dicek', 'Credit used': 'Kredit terpakai', 'this order': 'order ini', 'Over limit by': 'Lewat limit', 'Remaining': 'Sisa',
   'Delivery date': 'Tanggal kirim', 'Order by 15:00 today': 'Pesan sebelum 15:00 hari ini', 'Order by': 'Pesan sebelum', 'Route': 'Rute', 'Skipped': 'Dilewati', 'optional': 'opsional',
   'Subtotal at list price': 'Subtotal harga daftar', 'Tier & contract discount': 'Diskon tier & kontrak', 'Price before tax': 'Harga sebelum pajak', 'DPP (11/12 of price)': 'DPP (11/12 dari harga)', 'PPN 12% of DPP': 'PPN 12% dari DPP', 'Total': 'Total',

@@ -40,7 +40,7 @@ const m2 = calc([{ q: 7, list: 89000, pr: 86300 }, { q: 3, list: 285000, pr: 276
 
 // customer home (Senandika Coffee, everyday reorder)
 ok(txt().includes('Welcome back, Laras') && txt().includes('Quick reorder') && txt().includes('Demo data. Fictional company'), 'customer home');
-ok(!$('.note.d') && $('.cr .track'), 'no overdue banner, credit bar');
+ok(!$('.note.d') && w.document.querySelectorAll('.cm .sg i').length === 48 && [...w.document.querySelectorAll('.cmr')].length > 0, 'no overdue banner, credit bar with its parts');
 
 // catalog
 await nav('shop'); const n0 = $$('.pc').length; ok(n0 === w.eval('PRODUCTS.length') && n0 >= 40, 'catalog cards ' + n0);
@@ -114,7 +114,7 @@ await click($('[data-pop=fr]')); await click($('body')); ok(!$('.pop'), 'outside
 await nav('new'); ok(txt().includes('Grand Laguna') && $$('#nef tbody tr').length === 3 && txt().includes('Contract'), 'entry prefilled');
 await type($('#sq'), 'D02'); ok($$('[data-addp]').length === 1 && $('[data-addp]').textContent.includes('Cikarang'), 'sku search shows stock per warehouse');
 await key($('#sq'), 'Enter'); ok($$('#nef tbody tr').length === 4 && $('#sq').value === '' && d.activeElement.id === 'sq', 'Enter adds line, focus back');
-await type($('#eq-3'), '10'); ok(st().ent.lines[3].q === 10 && $('.cr'), 'qty edit + live credit');
+await type($('#eq-3'), '10'); ok(st().ent.lines[3].q === 10 && $('.cm'), 'qty edit + live credit');
 await submit($('#nef')); const oe = st().orders.at(-1); ok(w.location.hash === '#ord-' + oe.id && oe.st === 'placed' && oe.by === 'a1' && oe.lines.length === 4, 'entry placed ' + oe.st + w.location.hash + oe.id + oe.by + oe.lines.length + txt().slice(0, 300));
 await nav('new'); await type($('#cq'), 'palma'); ok($$('[data-pickc]').length === 1, 'customer search'); await key($('#cq'), 'Enter'); ok(txt().includes('Hotel Palma') && txt().includes('overdue'), 'Enter picks customer, overdue warning');
 

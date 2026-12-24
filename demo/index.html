@@ -6,13 +6,13 @@
 <script defer src="../../back.js"></script>
 <title>Kalandra orders</title>
 <meta name="claude:search" content="Clickable prototype of B2B order taking and order tracking for a fictional food-service distributor. Café, restaurant and hotel customers reorder from a catalog with their own tier prices, pick a delivery day on their route and track deliveries; the sales and admin team enters orders, checks credit, reserves stock, ships, records partial deliveries, issues tax invoices and follows up receivables. Dark and light, English or Bahasa Indonesia, demo data.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23000' stroke='%2353a6a2' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23000' stroke='%23f58020' stroke-width='4'/%3E%3C/svg%3E">
 <style>
-/* TB style: black/#1a1a1a or white/#f5f5f5, teal accent outline buttons, Libre Franklin only */
-:root{color-scheme:dark;--canvas:#000;--surface:#1a1a1a;--raised:#292929;--track:#414141;--line:#292929;--line2:#414141;--text:#e5e5e5;--strong:#fff;--muted:#9a9a9a;--accent:#53a6a2;--asoft:rgba(83,166,162,.2);--danger:#e8736b;--dsoft:rgba(198,58,50,.22);--warn:#d9b52a;--wsoft:rgba(198,167,14,.2);--nsoft:rgba(255,255,255,.08);--up:#4cc061;--usoft:rgba(35,134,50,.25);
---h-grey:#9a9a9a;--h-blue:#6fb0f0;--h-orange:#e0a24a;--h-indigo:#9897f0;--h-purple:#c88be6;--h-green:#4cc061;--h-red:#e8736b}
-.light{color-scheme:light;--canvas:#fff;--surface:#f5f5f5;--raised:#fff;--track:#e5e5e5;--line:#e5e5e5;--line2:#d2d2d4;--text:#1a1a1a;--strong:#000;--muted:#5e5e5e;--accent:#2b7b77;--asoft:rgba(83,166,162,.18);--danger:#b3322b;--dsoft:rgba(198,58,50,.12);--warn:#7d6300;--wsoft:rgba(198,167,14,.18);--nsoft:rgba(0,0,0,.06);--up:#1f7f2e;--usoft:rgba(35,134,50,.14);
---h-grey:#616163;--h-blue:#0c5eb0;--h-orange:#8b580a;--h-indigo:#4d4cb3;--h-purple:#8441a5;--h-green:#1e722b;--h-red:#aa322b}
+/* TB style: black/#1a1a1a or white/#f5f5f5, orange accent outline buttons, Libre Franklin only */
+:root{color-scheme:dark;--canvas:#000;--surface:#1a1a1a;--raised:#292929;--track:#414141;--line:#292929;--line2:#414141;--text:#e5e5e5;--strong:#fff;--muted:#9a9a9a;--accent:#f58020;--asoft:rgba(245,128,32,.2);--danger:#f27084;--dsoft:rgba(214,40,80,.22);--warn:#e6c832;--wsoft:rgba(214,190,20,.2);--nsoft:rgba(255,255,255,.08);--up:#4cc061;--usoft:rgba(35,134,50,.25);
+--h-grey:#9a9a9a;--h-blue:#6fb0f0;--h-orange:#e6c832;--h-indigo:#9897f0;--h-purple:#c88be6;--h-green:#4cc061;--h-red:#f27084}
+.light{color-scheme:light;--canvas:#fff;--surface:#f5f5f5;--raised:#fff;--track:#e5e5e5;--line:#e5e5e5;--line2:#d2d2d4;--text:#1a1a1a;--strong:#000;--muted:#5e5e5e;--accent:#a84b00;--asoft:rgba(245,128,32,.18);--danger:#b0153f;--dsoft:rgba(214,40,80,.12);--warn:#6b5900;--wsoft:rgba(214,190,20,.18);--nsoft:rgba(0,0,0,.06);--up:#1f7f2e;--usoft:rgba(35,134,50,.14);
+--h-grey:#616163;--h-blue:#0c5eb0;--h-orange:#6b5900;--h-indigo:#4d4cb3;--h-purple:#8441a5;--h-green:#1e722b;--h-red:#b0153f}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--canvas);color:var(--text);font:15px/1.45 'Libre Franklin',system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -193,6 +193,13 @@ dialog{max-height:calc(100dvh - 30px);overflow:auto}
 .sbar{position:sticky;bottom:0;z-index:15;background:var(--canvas);border-top:1px solid var(--line);padding:12px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .sbar .big{font-size:22px}
 .cr{display:flex;flex-direction:column;gap:6px}
+.cm summary{list-style:none;cursor:pointer;display:grid;gap:6px;border-radius:8px}.cm summary::-webkit-details-marker{display:none}.cm summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.sg{display:flex;gap:2px;height:14px}.sg i{flex:1;border-radius:2px;background:var(--track);transition:opacity .16s,transform .16s}
+.cm [data-k=od]{--k:var(--danger)}.cm [data-k=inv]{--k:var(--accent)}.cm [data-k=ord]{--k:var(--h-blue)}.cm [data-k=add]{--k:var(--h-purple)}.sg i:not([data-k=""]){background:var(--k)}
+.cme{display:inline-flex;align-items:center;gap:6px}.cme svg{transition:transform .2s}.cm[open] .cme svg{transform:rotate(180deg)}
+.cml{margin-top:8px;border-radius:10px;background:var(--canvas);padding:4px}.cml p{padding:8px}.cmr{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:8px;font-size:13px}.cmr>i{width:10px;height:10px;border-radius:3px;background:var(--k)}.cmr:hover,.cmr:focus-visible{background:var(--nsoft)}
+.cm:has(.cmr[data-k=od]:is(:hover,:focus-visible)) .sg i:not([data-k=od]),.cm:has(.cmr[data-k=inv]:is(:hover,:focus-visible)) .sg i:not([data-k=inv]),.cm:has(.cmr[data-k=ord]:is(:hover,:focus-visible)) .sg i:not([data-k=ord]),.cm:has(.cmr[data-k=add]:is(:hover,:focus-visible)) .sg i:not([data-k=add]){opacity:.25}
+@media(prefers-reduced-motion:reduce){.sg i,.cme svg{transition:none}}
 .cr .track{height:12px}
 .cr .track>i.w{background:var(--warn)}.cr .track>i.d{background:var(--danger)}
 .cr .track{position:relative}.cr .track>b{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,var(--accent) 0 4px,transparent 4px 8px);opacity:.8}
@@ -490,6 +497,7 @@ C('c2').limit = Math.ceil((expo('c2', ORDERS, INVOICES) + 9e6) / 5e6) * 5e6;
 
 /* i18n: English is the key, Indonesian looked up. smoke.js fails if any shown string has no entry. */
 const ID = {
+  'Overdue invoices': 'Faktur lewat jatuh tempo', 'Unpaid invoices': 'Faktur belum dibayar', 'This order': 'Order ini', 'Nothing uses the limit yet.': 'Belum ada yang memakai limit.',
   'today': 'hari ini', 'tomorrow': 'besok', 'yesterday': 'kemarin', 'Proof to verify': 'Bukti perlu dicek', 'Credit used': 'Kredit terpakai', 'this order': 'order ini', 'Over limit by': 'Lewat limit', 'Remaining': 'Sisa',
   'Delivery date': 'Tanggal kirim', 'Order by 15:00 today': 'Pesan sebelum 15:00 hari ini', 'Order by': 'Pesan sebelum', 'Route': 'Rute', 'Skipped': 'Dilewati', 'optional': 'opsional',
   'Subtotal at list price': 'Subtotal harga daftar', 'Tier & contract discount': 'Diskon tier & kontrak', 'Price before tax': 'Harga sebelum pajak', 'DPP (11/12 of price)': 'DPP (11/12 dari harga)', 'PPN 12% of DPP': 'PPN 12% dari DPP', 'Total': 'Total',
@@ -686,13 +694,19 @@ const credit = (c, add = 0) => {
   const used = expo(c.id, S.orders, S.invs), after = used + add;
   return { used, lim: c.limit, after, rem: c.limit - after, od, maxD, hold: maxD > 14 ? 'overdue' : after > c.limit ? 'limit' : null };
 };
+let cmO = false; // the breakdown stays open while you change the order
+document.addEventListener('toggle', e => { if (e.target.dataset?.cm != null) cmO = e.target.open; }, true);
 const crBar = (c, add = 0) => {
   const cr = credit(c, add);
   if (cr.na) return `<div class="note a">${I.info}<div><div class="strong">${esc(t(TERMS[c.terms].n))}</div><div class="s">${esc(t(TERMS[c.terms].x))}</div></div></div>`;
-  const pu = Math.min(100, cr.used / cr.lim * 100), pa = Math.max(0, Math.min(100 - pu, add / cr.lim * 100)), cls = cr.after > cr.lim ? 'd' : cr.after > cr.lim * .85 ? 'w' : '';
-  return `<div class="cr"><div class="row" style="justify-content:space-between"><span class="s muted">${t('Credit used')}${add ? ' + ' + t('this order') : ''}</span><span class="num s strong">${jt(cr.after)} / ${jt(cr.lim)}</span></div>
-  <span class="track" role="img" aria-label="${t('Credit used')}"><i class="${cls}" style="width:${pu}%"></i>${add ? `<b style="left:${pu}%;width:${pa}%"></b>` : ''}</span>
-  <div class="row s" style="justify-content:space-between"><span class="muted">${esc(t(TERMS[c.terms].n))}</span><span class="${cr.rem < 0 ? 'd-t strong' : ''}">${cr.rem < 0 ? t('Over limit by') + ' ' + rp(-cr.rem) : t('Remaining') + ' ' + rp(cr.rem)}</span></div></div>`;
+  // One straight bar of 48 blocks: each block belongs to whatever uses that part of the limit. Open it to see the amounts.
+  const mine = S.invs.filter(v => v.cust === c.id && invDue(v) > 0), sum = L => L.reduce((a, v) => a + invDue(v), 0), late = sum(cr.od), inv = sum(mine) - late;
+  const U = [['od', 'Overdue invoices', late], ['inv', 'Unpaid invoices', inv], ['ord', 'Open orders', cr.used - late - inv], ['add', 'This order', add]].filter(u => u[2] > 0);
+  const N = 48, over = cr.rem < 0, at = i => { let a = 0; return U.find(u => (a += u[2]) / cr.lim > (i + .5) / N)?.[0] || ''; };
+  return `<details class="cm" data-cm ${cmO ? 'open' : ''}><summary><span class="row" style="justify-content:space-between"><span class="s muted">${t('Credit used')}${add ? ' + ' + t('this order') : ''}</span><span class="num s strong">${jt(cr.after)} / ${jt(cr.lim)}</span></span>
+  <span class="sg" role="img" aria-label="${t('Credit used')} ${Math.round(cr.after / cr.lim * 100)}%">${Array.from({ length: N }, (_, i) => `<i data-k="${at(i)}"></i>`).join('')}</span>
+  <span class="row s" style="justify-content:space-between"><span class="muted">${esc(t(TERMS[c.terms].n))}</span><span class="cme ${over ? 'd-t strong' : ''}">${over ? t('Over limit by') + ' ' + rp(-cr.rem) : t('Remaining') + ' ' + rp(cr.rem)}${I.chev}</span></span></summary>
+  <div class="cml">${U.map(([k, n, v]) => `<div class="cmr" data-k="${k}" tabindex="0"><i></i><span class="grow">${t(n)}</span><span class="s muted">${Math.round(v / cr.lim * 100)}%</span><b class="num">${rp(v)}</b></div>`).join('') || `<p class="s muted">${t('Nothing uses the limit yet.')}</p>`}</div></details>`;
 };
 
 /* ---------- delivery days: route weekdays, cut-off 15:00 the working day before, no weekends or holidays ---------- */

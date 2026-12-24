@@ -73,13 +73,19 @@ const credit = (c, add = 0) => {
   const used = expo(c.id, S.orders, S.invs), after = used + add;
   return { used, lim: c.limit, after, rem: c.limit - after, od, maxD, hold: maxD > 14 ? 'overdue' : after > c.limit ? 'limit' : null };
 };
+let cmO = false; // the breakdown stays open while you change the order
+document.addEventListener('toggle', e => { if (e.target.dataset?.cm != null) cmO = e.target.open; }, true);
 const crBar = (c, add = 0) => {
   const cr = credit(c, add);
   if (cr.na) return `<div class="note a">${I.info}<div><div class="strong">${esc(t(TERMS[c.terms].n))}</div><div class="s">${esc(t(TERMS[c.terms].x))}</div></div></div>`;
-  const pu = Math.min(100, cr.used / cr.lim * 100), pa = Math.max(0, Math.min(100 - pu, add / cr.lim * 100)), cls = cr.after > cr.lim ? 'd' : cr.after > cr.lim * .85 ? 'w' : '';
-  return `<div class="cr"><div class="row" style="justify-content:space-between"><span class="s muted">${t('Credit used')}${add ? ' + ' + t('this order') : ''}</span><span class="num s strong">${jt(cr.after)} / ${jt(cr.lim)}</span></div>
-  <span class="track" role="img" aria-label="${t('Credit used')}"><i class="${cls}" style="width:${pu}%"></i>${add ? `<b style="left:${pu}%;width:${pa}%"></b>` : ''}</span>
-  <div class="row s" style="justify-content:space-between"><span class="muted">${esc(t(TERMS[c.terms].n))}</span><span class="${cr.rem < 0 ? 'd-t strong' : ''}">${cr.rem < 0 ? t('Over limit by') + ' ' + rp(-cr.rem) : t('Remaining') + ' ' + rp(cr.rem)}</span></div></div>`;
+  // One straight bar of 48 blocks: each block belongs to whatever uses that part of the limit. Open it to see the amounts.
+  const mine = S.invs.filter(v => v.cust === c.id && invDue(v) > 0), sum = L => L.reduce((a, v) => a + invDue(v), 0), late = sum(cr.od), inv = sum(mine) - late;
+  const U = [['od', 'Overdue invoices', late], ['inv', 'Unpaid invoices', inv], ['ord', 'Open orders', cr.used - late - inv], ['add', 'This order', add]].filter(u => u[2] > 0);
+  const N = 48, over = cr.rem < 0, at = i => { let a = 0; return U.find(u => (a += u[2]) / cr.lim > (i + .5) / N)?.[0] || ''; };
+  return `<details class="cm" data-cm ${cmO ? 'open' : ''}><summary><span class="row" style="justify-content:space-between"><span class="s muted">${t('Credit used')}${add ? ' + ' + t('this order') : ''}</span><span class="num s strong">${jt(cr.after)} / ${jt(cr.lim)}</span></span>
+  <span class="sg" role="img" aria-label="${t('Credit used')} ${Math.round(cr.after / cr.lim * 100)}%">${Array.from({ length: N }, (_, i) => `<i data-k="${at(i)}"></i>`).join('')}</span>
+  <span class="row s" style="justify-content:space-between"><span class="muted">${esc(t(TERMS[c.terms].n))}</span><span class="cme ${over ? 'd-t strong' : ''}">${over ? t('Over limit by') + ' ' + rp(-cr.rem) : t('Remaining') + ' ' + rp(cr.rem)}${I.chev}</span></span></summary>
+  <div class="cml">${U.map(([k, n, v]) => `<div class="cmr" data-k="${k}" tabindex="0"><i></i><span class="grow">${t(n)}</span><span class="s muted">${Math.round(v / cr.lim * 100)}%</span><b class="num">${rp(v)}</b></div>`).join('') || `<p class="s muted">${t('Nothing uses the limit yet.')}</p>`}</div></details>`;
 };
 
 /* ---------- delivery days: route weekdays, cut-off 15:00 the working day before, no weekends or holidays ---------- */

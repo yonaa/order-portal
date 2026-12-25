@@ -83,7 +83,7 @@ const crBar = (c, add = 0) => {
   const U = [['od', 'Overdue invoices', late], ['inv', 'Unpaid invoices', inv], ['ord', 'Open orders', cr.used - late - inv], ['add', 'This order', add]].filter(u => u[2] > 0);
   const N = 48, over = cr.rem < 0, at = i => { let a = 0; return U.find(u => (a += u[2]) / cr.lim > (i + .5) / N)?.[0] || ''; };
   return `<details class="cm" data-cm ${cmO ? 'open' : ''}><summary><span class="row" style="justify-content:space-between"><span class="s muted">${t('Credit used')}${add ? ' + ' + t('this order') : ''}</span><span class="num s strong">${jt(cr.after)} / ${jt(cr.lim)}</span></span>
-  <span class="sg" role="img" aria-label="${t('Credit used')} ${Math.round(cr.after / cr.lim * 100)}%">${Array.from({ length: N }, (_, i) => `<i data-k="${at(i)}"></i>`).join('')}</span>
+  <span class="cseg" role="img" aria-label="${t('Credit used')} ${Math.round(cr.after / cr.lim * 100)}%">${Array.from({ length: N }, (_, i) => `<i data-k="${at(i)}"></i>`).join('')}</span>
   <span class="row s" style="justify-content:space-between"><span class="muted">${esc(t(TERMS[c.terms].n))}</span><span class="cme ${over ? 'd-t strong' : ''}">${over ? t('Over limit by') + ' ' + rp(-cr.rem) : t('Remaining') + ' ' + rp(cr.rem)}${I.chev}</span></span></summary>
   <div class="cml">${U.map(([k, n, v]) => `<div class="cmr" data-k="${k}" tabindex="0"><i></i><span class="grow">${t(n)}</span><span class="s muted">${Math.round(v / cr.lim * 100)}%</span><b class="num">${rp(v)}</b></div>`).join('') || `<p class="s muted">${t('Nothing uses the limit yet.')}</p>`}</div></details>`;
 };

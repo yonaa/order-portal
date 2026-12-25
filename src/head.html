@@ -194,12 +194,12 @@ dialog{max-height:calc(100dvh - 30px);overflow:auto}
 .sbar .big{font-size:22px}
 .cr{display:flex;flex-direction:column;gap:6px}
 .cm summary{list-style:none;cursor:pointer;display:grid;gap:6px;border-radius:8px}.cm summary::-webkit-details-marker{display:none}.cm summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.sg{display:flex;gap:2px;height:14px}.sg i{flex:1;border-radius:2px;background:var(--track);transition:opacity .16s,transform .16s}
-.cm [data-k=od]{--k:var(--danger)}.cm [data-k=inv]{--k:var(--accent)}.cm [data-k=ord]{--k:var(--h-blue)}.cm [data-k=add]{--k:var(--h-purple)}.sg i:not([data-k=""]){background:var(--k)}
+.cseg{display:flex;gap:2px;height:14px}.cseg i{flex:1;border-radius:2px;background:var(--track);transition:opacity .16s,transform .16s}
+.cm [data-k=od]{--k:var(--danger)}.cm [data-k=inv]{--k:var(--accent)}.cm [data-k=ord]{--k:var(--h-blue)}.cm [data-k=add]{--k:var(--h-purple)}.cseg i:not([data-k=""]){background:var(--k)}
 .cme{display:inline-flex;align-items:center;gap:6px}.cme svg{transition:transform .2s}.cm[open] .cme svg{transform:rotate(180deg)}
 .cml{margin-top:8px;border-radius:10px;background:var(--canvas);padding:4px}.cml p{padding:8px}.cmr{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:8px;font-size:13px}.cmr>i{width:10px;height:10px;border-radius:3px;background:var(--k)}.cmr:hover,.cmr:focus-visible{background:var(--nsoft)}
-.cm:has(.cmr[data-k=od]:is(:hover,:focus-visible)) .sg i:not([data-k=od]),.cm:has(.cmr[data-k=inv]:is(:hover,:focus-visible)) .sg i:not([data-k=inv]),.cm:has(.cmr[data-k=ord]:is(:hover,:focus-visible)) .sg i:not([data-k=ord]),.cm:has(.cmr[data-k=add]:is(:hover,:focus-visible)) .sg i:not([data-k=add]){opacity:.25}
-@media(prefers-reduced-motion:reduce){.sg i,.cme svg{transition:none}}
+.cm:has(.cmr[data-k=od]:is(:hover,:focus-visible)) .cseg i:not([data-k=od]),.cm:has(.cmr[data-k=inv]:is(:hover,:focus-visible)) .cseg i:not([data-k=inv]),.cm:has(.cmr[data-k=ord]:is(:hover,:focus-visible)) .cseg i:not([data-k=ord]),.cm:has(.cmr[data-k=add]:is(:hover,:focus-visible)) .cseg i:not([data-k=add]){opacity:.25}
+@media(prefers-reduced-motion:reduce){.cseg i,.cme svg{transition:none}}
 .cr .track{height:12px}
 .cr .track>i.w{background:var(--warn)}.cr .track>i.d{background:var(--danger)}
 .cr .track{position:relative}.cr .track>b{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,var(--accent) 0 4px,transparent 4px 8px);opacity:.8}

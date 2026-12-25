@@ -40,7 +40,8 @@ const m2 = calc([{ q: 7, list: 89000, pr: 86300 }, { q: 3, list: 285000, pr: 276
 
 // customer home (Senandika Coffee, everyday reorder)
 ok(txt().includes('Welcome back, Laras') && txt().includes('Quick reorder') && txt().includes('Demo data. Fictional company'), 'customer home');
-ok(!$('.note.d') && w.document.querySelectorAll('.cm .sg i').length === 48 && [...w.document.querySelectorAll('.cmr')].length > 0, 'no overdue banner, credit bar with its parts');
+ok(!$('.note.d') && w.document.querySelectorAll('.cm .cseg i').length === 48 && [...w.document.querySelectorAll('.cmr')].length > 0, 'no overdue banner, credit bar with its parts');
+ok((html.match(/\.sg\{/g) || []).length === 1, 'switch class .sg is styled once, nothing else reuses it');
 
 // catalog
 await nav('shop'); const n0 = $$('.pc').length; ok(n0 === w.eval('PRODUCTS.length') && n0 >= 40, 'catalog cards ' + n0);

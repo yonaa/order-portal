@@ -81,6 +81,8 @@ p{margin:0}
 #nav .n{font:500 12px 'Libre Franklin',sans-serif;margin-left:6px;padding:0 6px;border-radius:20px;background:var(--nsoft);color:var(--text)}
 .sp{flex:1}
 #view{max-width:1240px;margin:0 auto;padding:25px 25px 60px;display:flex;flex-direction:column;gap:20px}
+/* small laptop: keep the header on one row */
+@media(min-width:1101px) and (max-width:1360px){#top{gap:6px;padding-inline:15px}#top .logo small{display:none}#nav{gap:0}#nav a{padding:0 9px}}
 @media(max-width:700px){#top{padding:10px 15px}#view{padding:15px 15px 60px}}
 .title{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .title h1{font-size:32px;line-height:1.1;font-weight:800}
